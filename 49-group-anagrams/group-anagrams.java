@@ -3,10 +3,16 @@ class Solution {
         HashMap<String, List<String>> map = new HashMap<>();
 
         for(String word : strs){
-            char[] arr = word.toCharArray();
-            Arrays.sort(arr);
+            // char[] arr = word.toCharArray();
+            // Arrays.sort(arr);
 
-            String key = new String(arr);
+            int[] freq = new int[26];
+
+            for(char ch : word.toCharArray()){
+                freq[ch-'a']++;
+            }
+
+            String key = Arrays.toString(freq);
 
             map.putIfAbsent(key , new ArrayList<>());
 
